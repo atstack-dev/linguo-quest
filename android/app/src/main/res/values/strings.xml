@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LinguoQuest</string>
+    <string name="title_activity_main">LinguoQuest</string>
+    <string name="package_name">dev.atstack.linguoquest</string>
+    <string name="custom_url_scheme">dev.atstack.linguoquest</string>
+</resources>
