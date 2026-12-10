@@ -5,6 +5,9 @@ import {
   addMistakeRecord,
   applyHeartLoss,
   applyLessonCompletion,
+  applyPlacementUnlock,
+  applyStoryCompletion,
+  claimDailyChest,
   purchaseShopItem,
   unlockLessonEarly,
   updateUserSettings,
@@ -90,6 +93,31 @@ export function useUserProgress() {
     setState(fresh);
   }, []);
 
+  const claimChest = useCallback(() => {
+    const res = claimDailyChest(stateRef.current);
+    if (res.ok) {
+      stateRef.current = res.nextState;
+      setState(res.nextState);
+    }
+    return { ok: res.ok, gemsEarned: res.gemsEarned };
+  }, []);
+
+  const completeStory = useCallback(
+    (input: { courseId: LanguageCode; storyId: string; xpReward: number; gemsReward: number }) => {
+      const res = applyStoryCompletion(stateRef.current, input);
+      stateRef.current = res.nextState;
+      setState(res.nextState);
+      return { xpEarned: res.xpEarned, gemsEarned: res.gemsEarned };
+    },
+    []
+  );
+
+  const applyPlacement = useCallback((courseId: LanguageCode, correctCount: number) => {
+    const next = applyPlacementUnlock(stateRef.current, courseId, correctCount);
+    stateRef.current = next;
+    setState(next);
+  }, []);
+
   return {
     state,
     switchCourse,
@@ -101,5 +129,8 @@ export function useUserProgress() {
     jumpToLesson,
     importJson,
     resetAll,
+    claimChest,
+    completeStory,
+    applyPlacement,
   };
 }

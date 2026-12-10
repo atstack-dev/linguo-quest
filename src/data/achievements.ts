@@ -85,6 +85,22 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     rewardGems: 40,
     check: (s) => getStartedCoursesCount(s) >= 2,
   },
+  {
+    id: 'storyteller',
+    title: 'Слушатель историй',
+    description: 'Завершите свою первую мини-историю',
+    icon: '🎭',
+    rewardGems: 25,
+    check: (s) => s.completedStories.length >= 1,
+  },
+  {
+    id: 'tri-lingual',
+    title: 'Три языка',
+    description: 'Начните изучение английского, испанского и немецкого',
+    icon: '👑',
+    rewardGems: 50,
+    check: (s) => getStartedCoursesCount(s) >= 3,
+  },
 ];
 
 export const DAILY_QUESTS: DailyQuestDef[] = [

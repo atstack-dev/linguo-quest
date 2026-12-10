@@ -128,6 +128,31 @@ export interface Lesson {
   exercises: Exercise[];
 }
 
+export interface StoryStep {
+  id: string;
+  speaker?: string;
+  avatar?: string;
+  text: string;
+  translation: string;
+  question?: {
+    prompt: string;
+    options: string[];
+    correctIndex: number;
+    explanation: string;
+  };
+}
+
+export interface Story {
+  id: string;
+  courseId: LanguageCode;
+  title: string;
+  subtitle: string;
+  icon: string;
+  xpReward: number;
+  gemsReward: number;
+  steps: StoryStep[];
+}
+
 export interface Course {
   id: LanguageCode;
   name: string;

@@ -4,7 +4,7 @@ import type { CourseProgress, UserState } from '../types/progress';
 export const STORAGE_KEY = 'linguo-quest:state:v1';
 export const SCHEMA_VERSION = 1;
 export const MAX_HEARTS = 5;
-export const HEART_REGEN_MS = 15 * 60 * 1000; // 15 minutes per heart
+export const HEART_REGEN_MS = 15 * 60 * 1000;
 
 export function getLocalDateKey(date = new Date()): string {
   const year = date.getFullYear();
@@ -46,6 +46,8 @@ export function createDefaultState(now = new Date()): UserState {
     lastHeartUpdatedAt: now.getTime(),
     gems: 50,
     totalPerfectLessons: 0,
+    claimedDailyChestDate: null,
+    completedStories: [],
     courses: {
       en: emptyCourseProgress(),
       es: emptyCourseProgress(),
@@ -60,9 +62,11 @@ export function createDefaultState(now = new Date()): UserState {
     settings: {
       soundEnabled: true,
       ttsEnabled: true,
+      autoSpeakFeedback: true,
       unlimitedHearts: false,
       dailyGoalXp: 30,
       hapticsEnabled: true,
+      theme: 'system',
     },
   };
 }
@@ -71,7 +75,6 @@ export function refreshStateForNow(state: UserState, now = new Date()): UserStat
   const today = getLocalDateKey(now);
   let next = state;
 
-  // Reset daily counters on new calendar day
   if (next.todayDate !== today) {
     let streak = next.streak;
     let streakFreezes = next.inventory.streakFreezes;
@@ -99,13 +102,13 @@ export function refreshStateForNow(state: UserState, now = new Date()): UserStat
     };
   }
 
-  // Regenerate hearts passively over time
   if (next.hearts < next.maxHearts) {
     const elapsed = Math.max(0, now.getTime() - next.lastHeartUpdatedAt);
     const gained = Math.floor(elapsed / HEART_REGEN_MS);
     if (gained > 0) {
       const newHearts = Math.min(next.maxHearts, next.hearts + gained);
-      const remainder = newHearts >= next.maxHearts ? now.getTime() : next.lastHeartUpdatedAt + gained * HEART_REGEN_MS;
+      const remainder =
+        newHearts >= next.maxHearts ? now.getTime() : next.lastHeartUpdatedAt + gained * HEART_REGEN_MS;
       next = {
         ...next,
         hearts: newHearts,
@@ -147,6 +150,7 @@ export function loadUserState(): UserState {
       },
       mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
       unlockedAchievements: Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : [],
+      completedStories: Array.isArray(parsed.completedStories) ? parsed.completedStories : [],
     };
 
     return refreshStateForNow(merged);
@@ -160,7 +164,7 @@ export function saveUserState(state: UserState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Storage quota exceeded or private mode
+    // Ignore storage quota / private mode
   }
 }
 
@@ -188,6 +192,7 @@ export function parseImportedState(jsonText: string): UserState | null {
       settings: { ...base.settings, ...(parsed.settings ?? {}) },
       mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
       unlockedAchievements: Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : [],
+      completedStories: Array.isArray(parsed.completedStories) ? parsed.completedStories : [],
     });
   } catch {
     return null;

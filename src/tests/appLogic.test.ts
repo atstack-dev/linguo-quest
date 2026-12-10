@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { COURSES } from '../data/courses';
+import { buildWeeklyLeaderboard, getUserLeague } from '../data/league';
+import { PLACEMENT_TESTS } from '../data/placement';
+import { STORIES } from '../data/stories';
 import {
   addMistakeRecord,
   applyHeartLoss,
   applyLessonCompletion,
+  applyPlacementUnlock,
+  applyStoryCompletion,
+  claimDailyChest,
   isLessonUnlocked,
   purchaseShopItem,
   unlockLessonEarly,
@@ -21,9 +27,9 @@ describe('Curriculum integrity', () => {
     expect(COURSES).toHaveLength(3);
 
     for (const course of COURSES) {
-      expect(course.units.length).toBe(3);
-      expect(course.lessons.length).toBe(9);
-      expect(course.vocab.length).toBe(36);
+      expect(course.units.length).toBe(4);
+      expect(course.lessons.length).toBe(12);
+      expect(course.vocab.length).toBe(48);
 
       const unitIds = new Set(course.units.map((u) => u.id));
       const vocabIds = new Set(course.vocab.map((v) => v.id));
@@ -225,5 +231,46 @@ describe('Progress engine and persistence', () => {
 
     const imported = parseImportedState(JSON.stringify(state));
     expect(imported?.courses.es.completedLessons['es-l1']).toBe(1);
+  });
+
+  it('validates stories, daily chest, placement unlock, and weekly league', () => {
+    expect(STORIES.length).toBe(6);
+    for (const st of STORIES) {
+      expect(st.steps.length).toBeGreaterThanOrEqual(4);
+      for (const step of st.steps) {
+        if (step.question) {
+          expect(step.question.correctIndex).toBeGreaterThanOrEqual(0);
+          expect(step.question.correctIndex).toBeLessThan(step.question.options.length);
+        }
+      }
+    }
+
+    for (const course of COURSES) {
+      expect(PLACEMENT_TESTS[course.id]).toHaveLength(4);
+    }
+
+    const now = new Date(2026, 11, 10, 18, 0, 0);
+    let state = createDefaultState(now);
+    const chest1 = claimDailyChest(state, now);
+    expect(chest1.ok).toBe(true);
+    expect(chest1.gemsEarned).toBe(15);
+    state = chest1.nextState;
+    expect(claimDailyChest(state, now).ok).toBe(false);
+
+    const storyRes = applyStoryCompletion(
+      state,
+      { courseId: 'en', storyId: 'en-s1', xpReward: 25, gemsReward: 10 },
+      now
+    );
+    state = storyRes.nextState;
+    expect(state.completedStories).toContain('en-s1');
+    expect(state.unlockedAchievements).toContain('storyteller');
+
+    state = applyPlacementUnlock(state, 'de', 3);
+    expect(isLessonUnlocked(state, 'de', 'de-l7')).toBe(true);
+
+    expect(getUserLeague(250).name).toBe('Золотая лига');
+    const board = buildWeeklyLeaderboard(250);
+    expect(board[0].isUser).toBe(true);
   });
 });

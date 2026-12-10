@@ -4,15 +4,17 @@ import { CoursePathView } from './components/CoursePathView';
 import { LessonPlayer } from './components/LessonPlayer';
 import { MascotOwl } from './components/MascotOwl';
 import { PhoneConnectModal } from './components/PhoneConnectModal';
+import { PlacementQuizModal } from './components/PlacementQuizModal';
 import { ProfilePhoneView } from './components/ProfilePhoneView';
 import { ReviewView } from './components/ReviewView';
 import { ShopView } from './components/ShopView';
+import { StoryPlayerModal } from './components/StoryPlayerModal';
 import { TopBar } from './components/TopBar';
 import { VocabView } from './components/VocabView';
 import { getCourse, getExerciseById, getLessonById } from './data/courses';
 import { isLessonUnlocked } from './state/progressEngine';
 import { useUserProgress } from './state/useUserProgress';
-import type { Exercise, LanguageCode } from './types/course';
+import type { Exercise, LanguageCode, Story } from './types/course';
 import type { AppTab } from './types/progress';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -51,13 +53,44 @@ export function App() {
     jumpToLesson,
     importJson,
     resetAll,
+    claimChest,
+    completeStory,
+    applyPlacement,
   } = useUserProgress();
 
   const [activeTab, setActiveTab] = useState<AppTab>('learn');
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
+  const [activeStory, setActiveStory] = useState<Story | null>(null);
+  const [placementOpen, setPlacementOpen] = useState(false);
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
   const [noHeartsPromptLessonId, setNoHeartsPromptLessonId] = useState<string | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [systemPrefersDark, setSystemPrefersDark] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemPrefersDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const isDark =
+    state.settings.theme === 'dark' ||
+    (state.settings.theme === 'system' && systemPrefersDark);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#0b1220' : '#58cc02');
+    }
+  }, [isDark]);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -116,7 +149,10 @@ export function App() {
     const unlockedExercises = activeCourse.lessons
       .filter((l) => isLessonUnlocked(state, activeCourse.id, l.id))
       .flatMap((l) => l.exercises);
-    const pool = unlockedExercises.length >= 5 ? unlockedExercises : activeCourse.lessons.slice(0, 2).flatMap((l) => l.exercises);
+    const pool =
+      unlockedExercises.length >= 5
+        ? unlockedExercises
+        : activeCourse.lessons.slice(0, 2).flatMap((l) => l.exercises);
     setActiveSession({
       key: `blitz-${Date.now()}`,
       courseId: activeCourse.id,
@@ -160,10 +196,12 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-slate-100 text-slate-900">
-      <div className="mx-auto min-h-[100dvh] max-w-md bg-slate-50 shadow-xl ring-1 ring-slate-200/80">
+    <div className="min-h-[100dvh] app-bg-light text-slate-900 transition-colors dark:text-slate-100">
+      <div className="shell-bg mx-auto min-h-[100dvh] max-w-md shadow-2xl ring-1 ring-slate-200/80 dark:ring-slate-800">
         <TopBar
           state={state}
+          isDark={isDark}
+          onToggleTheme={() => updateSettings({ theme: isDark ? 'light' : 'dark' })}
           onSelectCourse={switchCourse}
           onOpenPhoneModal={() => setPhoneModalOpen(true)}
         />
@@ -174,6 +212,9 @@ export function App() {
               state={state}
               onStartLesson={launchLesson}
               onJumpToLesson={(lessonId) => jumpToLesson(activeCourse.id, lessonId)}
+              onClaimDailyChest={claimChest}
+              onOpenStory={(story) => setActiveStory(story)}
+              onOpenPlacement={() => setPlacementOpen(true)}
             />
           )}
 
@@ -185,6 +226,7 @@ export function App() {
               onStartMistakesReview={launchMistakesReview}
               onStartHeartPractice={launchHeartPractice}
               onStartBlitzPractice={launchBlitzPractice}
+              onOpenStory={(story) => setActiveStory(story)}
             />
           )}
 
@@ -253,13 +295,41 @@ export function App() {
         />
       )}
 
+      {/* Story Player Modal */}
+      {activeStory && (
+        <StoryPlayerModal
+          story={activeStory}
+          speechLang={getCourse(activeStory.courseId).speechLang}
+          soundEnabled={state.settings.soundEnabled}
+          ttsEnabled={state.settings.ttsEnabled}
+          onFinish={() =>
+            completeStory({
+              courseId: activeStory.courseId,
+              storyId: activeStory.id,
+              xpReward: activeStory.xpReward,
+              gemsReward: activeStory.gemsReward,
+            })
+          }
+          onClose={() => setActiveStory(null)}
+        />
+      )}
+
+      {/* Express Placement Quiz Modal */}
+      {placementOpen && (
+        <PlacementQuizModal
+          course={activeCourse}
+          onFinish={(correctCount) => applyPlacement(activeCourse.id, correctCount)}
+          onClose={() => setPlacementOpen(false)}
+        />
+      )}
+
       {/* Pre-lesson Out of Hearts Modal */}
       {noHeartsPromptLessonId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl animate-pop">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 animate-pop">
             <MascotOwl mood="oops" size={74} className="mx-auto" />
-            <h3 className="mt-2 text-xl font-black text-slate-900">Нужны сердца!</h3>
-            <p className="mt-1 text-sm font-semibold text-slate-500">
+            <h3 className="mt-2 text-xl font-black text-slate-900 dark:text-white">Нужны сердца!</h3>
+            <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
               Сейчас у вас 0 ❤️. Пройдите быструю тренировку или восстановите сердца, чтобы начать новый урок.
             </p>
             <div className="mt-4 space-y-2">
@@ -316,7 +386,7 @@ export function App() {
                     });
                   }
                 }}
-                className="w-full rounded-2xl border-2 border-slate-200 bg-white py-2.5 text-sm font-extrabold text-slate-700"
+                className="w-full rounded-2xl border-2 border-slate-200 bg-white py-2.5 text-sm font-extrabold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 ∞ Включить бесконечные сердца
               </button>

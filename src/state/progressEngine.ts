@@ -335,3 +335,94 @@ export function updateUserSettings(state: UserState, patch: Partial<UserSettings
     },
   };
 }
+
+export function claimDailyChest(
+  state: UserState,
+  now = new Date()
+): { ok: boolean; gemsEarned: number; nextState: UserState } {
+  const fresh = refreshStateForNow(state, now);
+  const today = getLocalDateKey(now);
+  if (fresh.claimedDailyChestDate === today) {
+    return { ok: false, gemsEarned: 0, nextState: fresh };
+  }
+  const gemsEarned = 15;
+  return {
+    ok: true,
+    gemsEarned,
+    nextState: {
+      ...fresh,
+      gems: fresh.gems + gemsEarned,
+      claimedDailyChestDate: today,
+    },
+  };
+}
+
+export function applyStoryCompletion(
+  state: UserState,
+  input: { courseId: LanguageCode; storyId: string; xpReward: number; gemsReward: number },
+  now = new Date()
+): { nextState: UserState; xpEarned: number; gemsEarned: number } {
+  const fresh = refreshStateForNow(state, now);
+  const today = getLocalDateKey(now);
+  const firstTime = !fresh.completedStories.includes(input.storyId);
+  const multiplier = fresh.inventory.doubleXpLessonsLeft > 0 ? 2 : 1;
+  const xpEarned = (firstTime ? input.xpReward : Math.round(input.xpReward * 0.6)) * multiplier;
+  const baseGems = firstTime ? input.gemsReward : 3;
+
+  let streak = fresh.streak;
+  if (fresh.lastActiveDate !== today) {
+    streak = fresh.streak > 0 ? fresh.streak + 1 : 1;
+  }
+
+  const prevCourse = fresh.courses[input.courseId];
+  let nextState: UserState = {
+    ...fresh,
+    streak,
+    lastActiveDate: today,
+    todayXp: fresh.todayXp + xpEarned,
+    gems: fresh.gems + baseGems,
+    completedStories: firstTime ? [...fresh.completedStories, input.storyId] : fresh.completedStories,
+    courses: {
+      ...fresh.courses,
+      [input.courseId]: {
+        ...prevCourse,
+        xp: prevCourse.xp + xpEarned,
+      },
+    },
+    inventory: {
+      ...fresh.inventory,
+      doubleXpLessonsLeft: Math.max(0, fresh.inventory.doubleXpLessonsLeft - 1),
+    },
+  };
+
+  let achGems = 0;
+  const newlyUnlocked: string[] = [];
+  for (const ach of ACHIEVEMENTS) {
+    if (!nextState.unlockedAchievements.includes(ach.id) && ach.check(nextState)) {
+      newlyUnlocked.push(ach.id);
+      achGems += ach.rewardGems;
+    }
+  }
+  if (newlyUnlocked.length > 0) {
+    nextState = {
+      ...nextState,
+      gems: nextState.gems + achGems,
+      unlockedAchievements: [...nextState.unlockedAchievements, ...newlyUnlocked],
+    };
+  }
+
+  return { nextState, xpEarned, gemsEarned: baseGems + achGems };
+}
+
+export function applyPlacementUnlock(
+  state: UserState,
+  courseId: LanguageCode,
+  correctCount: number
+): UserState {
+  const course = getCourse(courseId);
+  const unlockTargetIdx =
+    correctCount >= 4 ? 9 : correctCount === 3 ? 6 : correctCount === 2 ? 3 : 0;
+  if (unlockTargetIdx <= 0 || unlockTargetIdx >= course.lessons.length) return state;
+  const targetLesson = course.lessons[unlockTargetIdx];
+  return unlockLessonEarly(state, courseId, targetLesson.id);
+}
