@@ -40,7 +40,6 @@ export function FlagIcon({ code, size = 24, className = '' }: FlagIconProps) {
     );
   }
 
-  // English (GB clean stylized flag)
   return (
     <svg
       width={size}

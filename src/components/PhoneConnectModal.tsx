@@ -44,7 +44,6 @@ export function PhoneConnectModal({
           return;
         }
       } catch {
-        // Fallback under Vite dev or hosted origin
       }
       if (!cancelled) {
         const origin = window.location.origin;
@@ -89,7 +88,6 @@ export function PhoneConnectModal({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Ignore clipboard failure
     }
   };
 
@@ -132,7 +130,6 @@ export function PhoneConnectModal({
           </button>
         )}
 
-        {/* QR Code */}
         <div className="mt-4 flex flex-col items-center rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
           {qrSvg ? (
             <div

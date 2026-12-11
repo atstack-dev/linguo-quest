@@ -22,11 +22,9 @@ export function MascotOwl({ mood = 'idle', size = 84, className = '', ...props }
       className={className}
       {...props}
     >
-      {/* Ears */}
       <path d="M44 46 L34 22 L62 36 Z" fill="#329900" />
       <path d="M116 46 L126 22 L98 36 Z" fill="#329900" />
 
-      {/* Wings */}
       <ellipse
         cx="32"
         cy={mood === 'cheer' ? '82' : '94'}
@@ -44,15 +42,12 @@ export function MascotOwl({ mood = 'idle', size = 84, className = '', ...props }
         fill="#4cb800"
       />
 
-      {/* Body */}
       <ellipse cx="80" cy="92" rx="46" ry="48" fill="#6ee11d" />
       <ellipse cx="80" cy="108" rx="30" ry="27" fill="#ecfccb" />
 
-      {/* Eyes background */}
       <circle cx="62" cy="68" r="19" fill="#ffffff" />
       <circle cx="98" cy="68" r="19" fill="#ffffff" />
 
-      {/* Eye expressions */}
       {isHappy ? (
         <>
           <path d="M52 70 Q62 58 72 70" stroke="#1e293b" strokeWidth="4.5" strokeLinecap="round" fill="none" />
@@ -76,7 +71,6 @@ export function MascotOwl({ mood = 'idle', size = 84, className = '', ...props }
         </>
       )}
 
-      {/* Cheeks */}
       {isHappy && (
         <>
           <ellipse cx="47" cy="82" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
@@ -84,14 +78,11 @@ export function MascotOwl({ mood = 'idle', size = 84, className = '', ...props }
         </>
       )}
 
-      {/* Beak */}
       <path d="M73 79 Q80 75 87 79 L80 92 Z" fill="#fb923c" />
 
-      {/* Feet */}
       <rect x="58" y="135" width="14" height="8" rx="4" fill="#fb923c" />
       <rect x="88" y="135" width="14" height="8" rx="4" fill="#fb923c" />
 
-      {/* Cheer sparkles */}
       {mood === 'cheer' && (
         <>
           <circle cx="22" cy="38" r="4" fill="#facc15" />

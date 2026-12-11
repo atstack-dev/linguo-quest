@@ -71,7 +71,6 @@ export function VocabView({ state }: VocabViewProps) {
         </button>
       </div>
 
-      {/* Search & Filters */}
       <div className="mb-4 space-y-2.5">
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -110,7 +109,6 @@ export function VocabView({ state }: VocabViewProps) {
         </div>
       </div>
 
-      {/* Word List */}
       {filteredVocab.length === 0 ? (
         <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
@@ -168,7 +166,6 @@ export function VocabView({ state }: VocabViewProps) {
         </div>
       )}
 
-      {/* 3D Interactive Flashcards Modal */}
       {flashcardsOpen && currentCard && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 animate-pop">
@@ -194,7 +191,6 @@ export function VocabView({ state }: VocabViewProps) {
                   cardFlipped ? 'rotate-y-180' : ''
                 }`}
               >
-                {/* Front */}
                 <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 border-b-4 border-sky-200 bg-sky-50/80 p-6 text-center dark:border-sky-800 dark:bg-sky-950/50">
                   <span className="text-2xl font-black text-slate-900 dark:text-white">{currentCard.term}</span>
                   {currentCard.transcription && (
@@ -207,7 +203,6 @@ export function VocabView({ state }: VocabViewProps) {
                   </span>
                 </div>
 
-                {/* Back */}
                 <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 border-b-4 border-emerald-200 bg-emerald-50/80 p-6 text-center dark:border-emerald-800 dark:bg-emerald-950/50">
                   <span className="text-2xl font-black text-emerald-700 dark:text-emerald-300">
                     {currentCard.translation}

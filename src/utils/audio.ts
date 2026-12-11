@@ -69,7 +69,6 @@ export function playSound(
         break;
     }
   } catch {
-    // Ignore Web Audio errors on restricted devices
   }
 }
 
@@ -78,7 +77,6 @@ export function triggerHaptic(pattern: number | number[], enabled: boolean) {
   try {
     navigator.vibrate(pattern);
   } catch {
-    // Ignore vibration errors
   }
 }
 

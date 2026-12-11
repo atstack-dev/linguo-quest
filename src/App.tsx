@@ -253,7 +253,6 @@ export function App() {
         />
       </div>
 
-      {/* Active Lesson Fullscreen Player */}
       {activeSession && (
         <LessonPlayer
           key={activeSession.key}
@@ -295,7 +294,6 @@ export function App() {
         />
       )}
 
-      {/* Story Player Modal */}
       {activeStory && (
         <StoryPlayerModal
           story={activeStory}
@@ -314,7 +312,6 @@ export function App() {
         />
       )}
 
-      {/* Express Placement Quiz Modal */}
       {placementOpen && (
         <PlacementQuizModal
           course={activeCourse}
@@ -323,7 +320,6 @@ export function App() {
         />
       )}
 
-      {/* Pre-lesson Out of Hearts Modal */}
       {noHeartsPromptLessonId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 animate-pop">
@@ -402,7 +398,6 @@ export function App() {
         </div>
       )}
 
-      {/* Phone Launch & QR Modal */}
       <PhoneConnectModal
         open={phoneModalOpen}
         onClose={() => setPhoneModalOpen(false)}

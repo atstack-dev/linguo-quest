@@ -37,7 +37,6 @@ export function ReviewView({
         </div>
       </div>
 
-      {/* Mistakes Review */}
       <div className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -74,7 +73,6 @@ export function ReviewView({
         </button>
       </div>
 
-      {/* Recover Hearts Practice */}
       <div className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
@@ -99,7 +97,6 @@ export function ReviewView({
         </button>
       </div>
 
-      {/* Blitz Mix */}
       <div className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400">
@@ -125,7 +122,6 @@ export function ReviewView({
         </button>
       </div>
 
-      {/* Stories Quick Launch */}
       <div className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
           <BookOpenCheck className="h-5 w-5 text-violet-500" />
@@ -154,7 +150,6 @@ export function ReviewView({
         </div>
       </div>
 
-      {/* Tip */}
       <div className="flex items-center gap-3 rounded-2xl bg-sky-50 p-3.5 text-xs font-bold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
         <Flame className="h-5 w-5 shrink-0 fill-amber-500 text-amber-500" />
         <span>

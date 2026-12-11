@@ -122,7 +122,6 @@ export function ProfilePhoneView({
         </div>
       )}
 
-      {/* Stats Grid */}
       <div className="grid grid-cols-2 gap-2.5">
         <div className="rounded-2xl border-2 border-slate-200 bg-white/95 p-3.5 dark:border-slate-800 dark:bg-slate-900/90">
           <div className="flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400">
@@ -148,7 +147,6 @@ export function ProfilePhoneView({
         </div>
       </div>
 
-      {/* Course Selector */}
       <section className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 dark:border-slate-800 dark:bg-slate-900/90">
         <h2 className="text-sm font-black uppercase tracking-wider text-slate-400">
           Выбор языка
@@ -175,13 +173,11 @@ export function ProfilePhoneView({
         </div>
       </section>
 
-      {/* Settings */}
       <section className="space-y-3 rounded-3xl border-2 border-slate-200 bg-white/95 p-4 dark:border-slate-800 dark:bg-slate-900/90">
         <h2 className="text-sm font-black uppercase tracking-wider text-slate-400">
           Оформление и обучение
         </h2>
 
-        {/* Theme Switcher */}
         <div>
           <div className="mb-1.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">Тема оформления</div>
           <div className="grid grid-cols-3 gap-2">
@@ -207,7 +203,6 @@ export function ProfilePhoneView({
           </div>
         </div>
 
-        {/* Daily Goal */}
         <div>
           <div className="mb-1.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">Ежедневная цель (XP)</div>
           <div className="grid grid-cols-3 gap-2">
@@ -228,7 +223,6 @@ export function ProfilePhoneView({
           </div>
         </div>
 
-        {/* Toggles */}
         <label className="flex cursor-pointer items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/70">
           <div className="flex items-center gap-2.5">
             <Volume2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />
@@ -287,7 +281,6 @@ export function ProfilePhoneView({
         </label>
       </section>
 
-      {/* Backup & Reset */}
       <section className="space-y-2.5 rounded-3xl border-2 border-slate-200 bg-white/95 p-4 dark:border-slate-800 dark:bg-slate-900/90">
         <h2 className="text-sm font-black uppercase tracking-wider text-slate-400">
           Перенос прогресса

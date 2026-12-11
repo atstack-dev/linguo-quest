@@ -164,7 +164,6 @@ export function saveUserState(state: UserState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota / private mode
   }
 }
 

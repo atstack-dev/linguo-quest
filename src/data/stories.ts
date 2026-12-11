@@ -1,7 +1,6 @@
 import type { LanguageCode, Story } from '../types/course';
 
 export const STORIES: Story[] = [
-  // ENGLISH STORIES
   {
     id: 'en-s1',
     courseId: 'en',
@@ -112,7 +111,6 @@ export const STORIES: Story[] = [
     ],
   },
 
-  // SPANISH STORIES
   {
     id: 'es-s1',
     courseId: 'es',
@@ -216,7 +214,6 @@ export const STORIES: Story[] = [
     ],
   },
 
-  // GERMAN STORIES
   {
     id: 'de-s1',
     courseId: 'de',

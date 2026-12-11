@@ -32,7 +32,6 @@ export function useUserProgress() {
     saveUserState(state);
   }, [state]);
 
-  // Periodically refresh heart regeneration & daily rollover while open
   useEffect(() => {
     const id = window.setInterval(() => {
       setState((prev) => refreshStateForNow(prev));

@@ -55,7 +55,7 @@ export function getLanEndpoints(port = PORT) {
     if (!addrs) continue;
     for (const addr of addrs) {
       if (addr.family !== 'IPv4' || addr.internal) continue;
-      if (addr.address.startsWith('169.254.')) continue; // link-local
+      if (addr.address.startsWith('169.254.')) continue;
       candidates.push({
         name,
         ip: addr.address,
@@ -113,7 +113,6 @@ const server = http.createServer((req, res) => {
 
   let filePath = safeResolveDist(reqUrl.pathname);
   if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    // SPA fallback for client routes
     filePath = path.join(DIST_DIR, 'index.html');
   }
 

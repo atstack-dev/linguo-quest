@@ -366,7 +366,6 @@ export function LessonPlayer({
 
     return (
       <div className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-white px-5 py-8 dark:bg-slate-950 safe-top safe-bottom">
-        {/* Confetti Burst */}
         <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center">
           {CONFETTI_PIECES.map((c, idx) => (
             <span
@@ -464,7 +463,6 @@ export function LessonPlayer({
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-white dark:bg-slate-950 safe-top safe-bottom">
-      {/* Lesson Top Bar */}
       <div className="mx-auto flex w-full max-w-md items-center gap-3 px-4 pb-2 pt-3">
         <button
           type="button"
@@ -500,7 +498,6 @@ export function LessonPlayer({
         </div>
       </div>
 
-      {/* Main Exercise Area */}
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto px-4 pb-6 pt-3">
         <div className="mb-2 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-700 dark:bg-violet-950 dark:text-violet-300">
@@ -530,7 +527,6 @@ export function LessonPlayer({
           </span>
         </div>
 
-        {/* Mascot + Prompt */}
         <div className="mb-4 flex items-center gap-3">
           <MascotOwl mood={owlMood} size={58} className="shrink-0" />
           <div className="relative flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900">
@@ -550,7 +546,6 @@ export function LessonPlayer({
           </div>
         </div>
 
-        {/* CHOICE EXERCISE */}
         {exercise.type === 'choice' && (
           <div className="space-y-2.5">
             {exercise.options.map((opt, idx) => {
@@ -592,7 +587,6 @@ export function LessonPlayer({
           </div>
         )}
 
-        {/* BUILD EXERCISE */}
         {exercise.type === 'build' && (
           <div className="flex flex-1 flex-col justify-between gap-5">
             <div className="min-h-[84px] rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/70">
@@ -644,7 +638,6 @@ export function LessonPlayer({
           </div>
         )}
 
-        {/* MATCH EXERCISE */}
         {exercise.type === 'match' && (
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2.5">
@@ -700,7 +693,6 @@ export function LessonPlayer({
           </div>
         )}
 
-        {/* LISTEN EXERCISE */}
         {exercise.type === 'listen' && (
           <div className="space-y-4">
             <div className="flex flex-col items-center rounded-3xl border-2 border-sky-100 bg-sky-50/70 p-4 dark:border-sky-900/60 dark:bg-sky-950/30">
@@ -824,7 +816,6 @@ export function LessonPlayer({
           </div>
         )}
 
-        {/* TYPE EXERCISE */}
         {exercise.type === 'type' && (
           <div className="space-y-3">
             {(exercise.sentenceBefore || exercise.sentenceAfter) && (
@@ -871,7 +862,6 @@ export function LessonPlayer({
           </div>
         )}
 
-        {/* DIALOGUE EXERCISE */}
         {exercise.type === 'dialogue' && (
           <div className="space-y-4">
             <div className="space-y-2.5 rounded-3xl border-2 border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
@@ -943,7 +933,6 @@ export function LessonPlayer({
         )}
       </div>
 
-      {/* Bottom Action / Feedback Banner */}
       <div
         className={`border-t-2 px-4 py-4 transition-colors ${
           evaluation
@@ -1020,7 +1009,6 @@ export function LessonPlayer({
         </div>
       </div>
 
-      {/* Exit Confirmation */}
       {showExitConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 animate-pop">
@@ -1049,7 +1037,6 @@ export function LessonPlayer({
         </div>
       )}
 
-      {/* Out of Hearts Modal */}
       {outOfHearts && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 animate-pop">

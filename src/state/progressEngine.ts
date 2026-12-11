@@ -103,7 +103,6 @@ export function applyLessonCompletion(
   const isFirstTimeLesson = input.mode === 'lesson' && prevCompletions === 0;
   const gemsEarnedBase = (isFirstTimeLesson ? 10 : 4) + (isPerfect ? 5 : 0);
 
-  // Merge newly learned vocab
   const vocabSet = new Set(prevCourse.masteredVocabIds);
   if (input.mode === 'lesson' && lesson) {
     for (const vid of lesson.vocabIds) {
@@ -111,7 +110,6 @@ export function applyLessonCompletion(
     }
   }
 
-  // Update streak
   let streak = fresh.streak;
   let streakIncremented = false;
   if (fresh.lastActiveDate !== today) {
@@ -119,7 +117,6 @@ export function applyLessonCompletion(
     streakIncremented = true;
   }
 
-  // Filter out resolved mistakes if in review mode
   let mistakes = fresh.mistakes;
   if (input.resolvedMistakeKeys && input.resolvedMistakeKeys.length > 0) {
     mistakes = mistakes.filter(
@@ -133,7 +130,6 @@ export function applyLessonCompletion(
     );
   }
 
-  // Hearts restoration in practice-hearts mode
   let hearts = fresh.hearts;
   let heartsRestored = 0;
   if (input.mode === 'practice-hearts' && hearts < fresh.maxHearts) {
@@ -183,7 +179,6 @@ export function applyLessonCompletion(
     },
   };
 
-  // Unlock achievements and award bonus gems
   const newlyUnlockedAchievements: string[] = [];
   let achievementGems = 0;
   for (const ach of ACHIEVEMENTS) {
@@ -306,8 +301,6 @@ export function unlockLessonEarly(state: UserState, courseId: LanguageCode, less
   const idx = course.lessons.findIndex((l) => l.id === lessonId);
   if (idx <= 0) return state;
   const completed = { ...state.courses[courseId].completedLessons };
-  // Mark preceding lessons as skipped-unlocked if not completed, actually mark prev lesson with 1?
-  // Better: only mark prior lessons with 1 if user explicitly chooses "Перейти сюда"
   for (let i = 0; i < idx; i++) {
     const id = course.lessons[i].id;
     if (!completed[id]) {

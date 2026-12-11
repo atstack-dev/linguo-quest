@@ -29,7 +29,6 @@ export function TopBar({
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 safe-top">
       <div className="mx-auto flex max-w-md items-center justify-between gap-1.5 px-3 pb-2.5 pt-1">
-        {/* Course switcher */}
         <div className="relative">
           <button
             type="button"
@@ -94,7 +93,6 @@ export function TopBar({
           )}
         </div>
 
-        {/* Gamification stats + Theme toggle */}
         <div className="flex items-center gap-1.5">
           <div
             className={`flex items-center gap-1 rounded-xl px-2 py-1 text-xs font-black sm:text-sm ${

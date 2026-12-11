@@ -12,27 +12,19 @@
   <rect width="512" height="512" rx="116" fill="url(#bg)" />
   <circle cx="110" cy="110" r="14" fill="#d9f99d" opacity="0.7" />
   <circle cx="408" cy="100" r="10" fill="#fef08a" opacity="0.85" />
-  <!-- Owl ears -->
   <path d="M148 156 L124 94 L196 132 Z" fill="#2c8500" />
   <path d="M364 156 L388 94 L316 132 Z" fill="#2c8500" />
-  <!-- Owl body -->
   <ellipse cx="256" cy="292" rx="136" ry="142" fill="#84ec26" />
   <ellipse cx="256" cy="340" rx="88" ry="82" fill="url(#belly)" />
-  <!-- Wings -->
   <ellipse cx="126" cy="306" rx="34" ry="72" transform="rotate(14 126 306)" fill="#4cb800" />
   <ellipse cx="386" cy="306" rx="34" ry="72" transform="rotate(-14 386 306)" fill="#4cb800" />
-  <!-- Eye patches -->
   <circle cx="204" cy="222" r="56" fill="#ffffff" />
   <circle cx="308" cy="222" r="56" fill="#ffffff" />
-  <!-- Pupils -->
   <circle cx="212" cy="222" r="28" fill="#1e293b" />
   <circle cx="300" cy="222" r="28" fill="#1e293b" />
-  <!-- Eye sparkles -->
   <circle cx="222" cy="210" r="10" fill="#ffffff" />
   <circle cx="310" cy="210" r="10" fill="#ffffff" />
-  <!-- Beak -->
   <path d="M236 254 Q256 244 276 254 L256 290 Z" fill="#fb923c" />
-  <!-- Feet -->
   <rect x="196" y="422" width="38" height="22" rx="11" fill="#fb923c" />
   <rect x="278" y="422" width="38" height="22" rx="11" fill="#fb923c" />
 </svg>

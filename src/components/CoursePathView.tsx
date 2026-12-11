@@ -117,7 +117,6 @@ export function CoursePathView({
 
   return (
     <div className="mx-auto max-w-md px-4 pb-28 pt-4">
-      {/* Daily Goal + Quick Actions Hero */}
       <div className="mb-4 rounded-3xl border-2 border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-center gap-3">
           <MascotOwl mood={dailyPct >= 100 ? 'cheer' : 'happy'} size={62} className="shrink-0 animate-float" />
@@ -156,7 +155,6 @@ export function CoursePathView({
           </div>
         </div>
 
-        {/* Daily Chest + Placement Test Quick Row */}
         <div className="mt-3 flex gap-2">
           <button
             type="button"
@@ -189,7 +187,6 @@ export function CoursePathView({
         )}
       </div>
 
-      {/* Interactive Stories Strip */}
       <div className="mb-6">
         <div className="mb-2 flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-violet-600 dark:text-violet-400">
@@ -236,7 +233,6 @@ export function CoursePathView({
         </div>
       </div>
 
-      {/* Units & Winding S-Curve Nodes */}
       <div className="space-y-8">
         {course.units.map((unit) => {
           const theme = UNIT_THEMES[unit.color];
@@ -245,7 +241,6 @@ export function CoursePathView({
 
           return (
             <section key={unit.id} className="space-y-6">
-              {/* Unit Header Banner */}
               <div className={`rounded-3xl p-4 shadow-md ${theme.banner} ${theme.bannerBorder}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -266,7 +261,6 @@ export function CoursePathView({
                 </div>
               </div>
 
-              {/* Winding Path Nodes */}
               <div className="relative flex flex-col items-center gap-6 py-2">
                 {unitLessons.map((lesson, idx) => {
                   const unlocked = isLessonUnlocked(state, course.id, lesson.id);
@@ -348,7 +342,6 @@ export function CoursePathView({
         })}
       </div>
 
-      {/* Guidebook Modal */}
       {guidebookUnit && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/65 sm:items-center sm:p-4">
           <div className="max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 sm:rounded-3xl animate-pop">
@@ -402,7 +395,6 @@ export function CoursePathView({
         </div>
       )}
 
-      {/* Locked Lesson Modal */}
       {lockedLesson && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/65 sm:items-center sm:p-4">
           <div className="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-slate-800 sm:rounded-3xl animate-pop">

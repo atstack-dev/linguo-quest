@@ -27,7 +27,6 @@ export function ShopView({ state, onBuyItem }: ShopViewProps) {
 
   return (
     <div className="mx-auto max-w-md space-y-6 px-4 pb-28 pt-4">
-      {/* Balance Banner */}
       <div className="flex items-center justify-between rounded-3xl border-b-4 border-sky-700 bg-gradient-to-br from-sky-500 to-blue-600 p-4 text-white shadow-md">
         <div>
           <div className="text-xs font-black uppercase tracking-wider opacity-85">Ваш баланс</div>
@@ -62,7 +61,6 @@ export function ShopView({ state, onBuyItem }: ShopViewProps) {
         </div>
       )}
 
-      {/* Shop items */}
       <section>
         <h2 className="mb-3 text-base font-black text-slate-900 dark:text-white">Магазин усилений</h2>
         <div className="space-y-2.5">
@@ -100,7 +98,6 @@ export function ShopView({ state, onBuyItem }: ShopViewProps) {
         </div>
       </section>
 
-      {/* Weekly League Leaderboard */}
       <section className="rounded-3xl border-2 border-slate-200 bg-white/95 p-4 dark:border-slate-800 dark:bg-slate-900/90">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -142,7 +139,6 @@ export function ShopView({ state, onBuyItem }: ShopViewProps) {
         </div>
       </section>
 
-      {/* Daily Quests */}
       <section>
         <h2 className="mb-3 text-base font-black text-slate-900 dark:text-white">Задания дня</h2>
         <div className="space-y-2.5">
@@ -178,7 +174,6 @@ export function ShopView({ state, onBuyItem }: ShopViewProps) {
         </div>
       </section>
 
-      {/* Achievements */}
       <section>
         <div className="mb-3 flex items-center gap-2">
           <Award className="h-5 w-5 text-amber-500" />

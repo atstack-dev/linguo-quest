@@ -5,7 +5,7 @@ export interface PlacementQuestion {
   prompt: string;
   options: string[];
   correctIndex: number;
-  unlockTargetLessonIndex: number; // lesson index in course unlocked if answered correctly
+  unlockTargetLessonIndex: number;
 }
 
 export const PLACEMENT_TESTS: Record<LanguageCode, PlacementQuestion[]> = {
@@ -15,21 +15,21 @@ export const PLACEMENT_TESTS: Record<LanguageCode, PlacementQuestion[]> = {
       prompt: 'Как сказать «Вода, пожалуйста»?',
       options: ['Water, please', 'Bread, morning', 'Friend, hello', 'Coffee, thank'],
       correctIndex: 0,
-      unlockTargetLessonIndex: 3, // unlocks Unit 2 start
+      unlockTargetLessonIndex: 3,
     },
     {
       id: 'en-p2',
       prompt: 'Переведите: «Where is the train station?»',
       options: ['Сколько стоит билет?', 'Где находится вокзал?', 'Когда вылетает самолёт?', 'Отель слева'],
       correctIndex: 1,
-      unlockTargetLessonIndex: 6, // unlocks Unit 3 start
+      unlockTargetLessonIndex: 6,
     },
     {
       id: 'en-p3',
       prompt: 'Выберите верную фразу: «Вчера я слушал музыку»',
       options: ['Yesterday I listen to music', 'Yesterday I listened to music', 'Tomorrow I listened music', 'I am always music'],
       correctIndex: 1,
-      unlockTargetLessonIndex: 9, // unlocks Unit 4 start
+      unlockTargetLessonIndex: 9,
     },
     {
       id: 'en-p4',

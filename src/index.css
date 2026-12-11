@@ -27,7 +27,6 @@
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-/* Rich layered atmospheric backgrounds */
 .app-bg-light {
   background-color: #eef6f0;
   background-image:
@@ -62,7 +61,6 @@
   background-size: 100% 100%, 100% 100%, 100% 100%;
 }
 
-/* 3D flip utility for flashcards */
 .perspective-1000 {
   perspective: 1000px;
 }

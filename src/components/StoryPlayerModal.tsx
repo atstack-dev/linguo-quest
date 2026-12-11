@@ -86,7 +86,6 @@ export function StoryPlayerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-slate-50 dark:bg-slate-950 safe-top safe-bottom">
-      {/* Header */}
       <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/95">
         <button
           type="button"
@@ -118,7 +117,6 @@ export function StoryPlayerModal({
         </button>
       </div>
 
-      {/* Story Dialogue Stream */}
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
         {story.steps.slice(0, visibleCount).map((step) => {
           const picked = answeredSteps[step.id];
@@ -206,7 +204,6 @@ export function StoryPlayerModal({
         })}
       </div>
 
-      {/* Footer CTA */}
       <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-md">
           <button

@@ -1,0 +1,29 @@
+<svg width="840" height="176" viewBox="0 0 840 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0D1627"/>
+      <stop offset="100%" stop-color="#091521"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="840" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#58CC02" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 40) scale(240 120)">
+      <stop offset="0%" stop-color="#58CC02" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#58CC02" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(680 135) scale(230 120)">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="838" height="174" rx="18" fill="url(#bg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="174" rx="18" fill="url(#glow1)"/>
+  <rect x="1" y="1" width="838" height="174" rx="18" fill="url(#glow2)"/>
+  <rect x="275" y="28" width="290" height="24" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <text x="420" y="44" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#6EE11D">ANDROID APK  ·  OFFLINE PWA  ·  EN / ES / DE</text>
+  <text x="420" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5" fill="#F8FAFC">LinguoQuest</text>
+  <text x="420" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#94A3B8">Gamified language courses, voiced stories, 3D flashcards &amp; weekly leagues</text>
+</svg>
